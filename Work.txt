@@ -1,0 +1,15 @@
+Done:- 						
+Launch page
+signup/signin
+profile
+about
+faq
+
+
+
+Not Done:- 
+subscription
+chat UI
+settings
+sidebar
+team profile
