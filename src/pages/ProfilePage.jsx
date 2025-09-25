@@ -1,9 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { User, Phone, Mail, Crown, Edit, Save, X, MapPin, Calendar, FileText, MessageSquare, Settings, Shield, Home } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 export default function ProfilePage() {
   const [isEditing, setIsEditing] = useState(false);
+  const navigate = useNavigate();
+  const fileInputRef = useRef(null);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -31,7 +33,20 @@ export default function ProfilePage() {
 
   const handleSave = () => {
     setIsEditing(false);
+  };
 
+  const handleProfilePictureChange = (event) => {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        setProfile(prev => ({
+          ...prev,
+          profilePicture: e.target.result
+        }));
+      };
+      reader.readAsDataURL(file);
+    }
   };
 
   return (
@@ -77,19 +92,23 @@ export default function ProfilePage() {
             display: 'flex',
             gap: '1rem'
           }}>
-            <button style={{
-              display: 'flex',
-              alignItems: 'center',
-              padding: '0.5rem 1rem',
-              background: '#f8f9fa',
-              border: '1px solid #dee2e6',
-              borderRadius: '8px',
-              color: '#495057',
-              cursor: 'pointer'
-            }}>
+            <Link
+              to="/settings"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                padding: '0.5rem 1rem',
+                background: '#f8f9fa',
+                border: '1px solid #dee2e6',
+                borderRadius: '8px',
+                color: '#495057',
+                cursor: 'pointer',
+                textDecoration: 'none'
+              }}
+            >
               <Settings size={16} style={{marginRight: '0.5rem'}} />
               Settings
-            </button>
+            </Link>
             <button style={{
               display: 'flex',
               alignItems: 'center',
@@ -147,24 +166,38 @@ export default function ProfilePage() {
                 boxShadow: '0 10px 30px rgba(0,0,0,0.2)'
               }}
             />
-            <button style={{
-              position: 'absolute',
-              bottom: '10px',
-              right: '10px',
-              width: '40px',
-              height: '40px',
-              borderRadius: '50%',
-              background: '#667eea',
-              border: 'none',
-              color: 'white',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              boxShadow: '0 4px 15px rgba(0,0,0,0.2)'
-            }}>
-              <Edit size={18} />
-            </button>
+            {isEditing && (
+              <>
+                <button 
+                  onClick={() => fileInputRef.current?.click()}
+                  style={{
+                    position: 'absolute',
+                    bottom: '10px',
+                    right: '10px',
+                    width: '40px',
+                    height: '40px',
+                    borderRadius: '50%',
+                    background: '#667eea',
+                    border: 'none',
+                    color: 'white',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    boxShadow: '0 4px 15px rgba(0,0,0,0.2)'
+                  }}
+                >
+                  <Edit size={18} />
+                </button>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/*"
+                  onChange={handleProfilePictureChange}
+                  style={{ display: 'none' }}
+                />
+              </>
+            )}
           </div>
         </div>
 
@@ -512,15 +545,18 @@ export default function ProfilePage() {
                 {profile.subscription} Plan
               </div>
             </div>
-            <button style={{
-              padding: '0.5rem 1rem',
-              background: '#b8860b',
-              color: 'white',
-              border: 'none',
-              borderRadius: '8px',
-              fontWeight: '600',
-              cursor: 'pointer'
-            }}>
+            <button 
+              onClick={() => navigate('/settings', { state: { selectedOption: 'Upgrade Plans' } })}
+              style={{
+                padding: '0.5rem 1rem',
+                background: '#b8860b',
+                color: 'white',
+                border: 'none',
+                borderRadius: '8px',
+                fontWeight: '600',
+                cursor: 'pointer'
+              }}
+            >
               Upgrade
             </button>
           </div>

@@ -11,8 +11,8 @@ export default function PlanCard({ name, price, billing, features, color }) {
     borderRadius: 15,
     boxShadow: '0 0 15px rgba(0, 255, 255, 0.3)',
     padding: 20,
-    maxWidth: 280,
-    minHeight: 420,
+    maxWidth: 320,
+    minHeight: 500,
     color: color || 'white',
     border: '1px solid rgba(255, 255, 255, 0.2)',
     transition: 'transform 0.3s ease, width 0.3s ease',
@@ -38,13 +38,13 @@ export default function PlanCard({ name, price, billing, features, color }) {
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <h2>{name}</h2>
-      <p style={{ fontSize: 24, fontWeight: 'bold' }}>
+      <h2 style={{ fontSize: '1.5rem', marginBottom: '1rem' }}>{name}</h2>
+      <p style={{ fontSize: '1.8rem', fontWeight: 'bold', marginBottom: '1.5rem' }}>
         ${price} / {billing === 'monthly' ? 'month' : 'year'}
       </p>
-      <ul style={{ textAlign: 'left', paddingLeft: 20 }}>
+      <ul style={{ textAlign: 'left', paddingLeft: 20, fontSize: '0.85rem', lineHeight: 1.4 }}>
         {features.map((feature, index) => (
-          <li key={index}>{feature}</li>
+          <li key={index} style={{ marginBottom: '0.4rem' }}>{feature}</li>
         ))}
       </ul>
       <button

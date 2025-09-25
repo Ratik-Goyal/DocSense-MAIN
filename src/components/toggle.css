@@ -1,0 +1,19 @@
+.toggle-button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  color: white;
+  margin-right: 10px;
+  transition: background-color 0.3s ease;
+}
+
+.toggle-button.active {
+  background-color: #007bff;
+  opacity: 1;
+}
+
+.toggle-button.inactive {
+  background-color: #444;
+  opacity: 0.8;
+}

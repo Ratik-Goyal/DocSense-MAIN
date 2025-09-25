@@ -8,7 +8,7 @@ export default function LaunchPage() {
     <div style={{
       minHeight: '100vh',
       position: 'relative',
-      fontFamily: '"Poppins", "Roboto", sans-serif'
+      fontFamily: '"Inter", "Poppins", sans-serif'
     }}>
 
       <video 
@@ -23,8 +23,10 @@ export default function LaunchPage() {
           width: '100%',
           height: '100%',
           objectFit: 'cover',
-          opacity: 0.85,
-          zIndex: -1
+          zIndex: -2
+        }}
+        onError={(e) => {
+          e.target.style.display = 'none';
         }}
       >
         <source src="/background.mp4" type="video/mp4" />
@@ -36,20 +38,8 @@ export default function LaunchPage() {
         left: 0,
         width: '100%',
         height: '100%',
-        background: 'linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #ffeaa7, #dda0dd, #98d8c8)',
-        backgroundSize: '400% 400%',
-        animation: 'gradientShift 6s ease infinite',
-        zIndex: -2
-      }}></div>
-      
-      <div style={{
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        width: '100%',
-        height: '100%',
-        background: 'rgba(0,0,0,0.45)',
-        zIndex: 1
+        background: 'rgba(0,0,0,0.3)',
+        zIndex: -1
       }}></div>
       <style>{`
         @keyframes fadeInUp {
@@ -57,10 +47,9 @@ export default function LaunchPage() {
           to { opacity: 1; transform: translateY(0); }
         }
         @keyframes gradientShift {
-          0%, 100% { background-position: 0% 50%; }
-          25% { background-position: 100% 0%; }
+          0% { background-position: 0% 50%; }
           50% { background-position: 100% 50%; }
-          75% { background-position: 0% 100%; }
+          100% { background-position: 0% 50%; }
         }
         .fade-in { animation: fadeInUp 0.8s ease-out; }
       `}</style>
@@ -73,7 +62,7 @@ export default function LaunchPage() {
         pointerEvents: 'none'
       }}>
         <Link
-          to="/profile"
+          to="/settings"
           style={{
             display: 'inline-block',
             padding: '0.75rem 1.5rem',
@@ -97,7 +86,7 @@ export default function LaunchPage() {
             e.currentTarget.style.borderColor = 'rgba(255,255,255,0.2)';
           }}
         >
-          My Profile
+          Settings
         </Link>
       </div>
 
@@ -213,7 +202,7 @@ export default function LaunchPage() {
               color: 'white', textShadow: '0 4px 20px rgba(0,0,0,0.5)',
               fontFamily: '"Poppins", sans-serif'
             }}>
-              Why Choose DocChat?
+              Why Choose DocSense?
             </h2>
             <p style={{
               fontSize: '1.2rem', color: 'rgba(255,255,255,0.8)', maxWidth: '600px',

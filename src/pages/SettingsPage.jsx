@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import PlansPage from './PlansPage';
+import '../SettingsAnimations.css';
 
 const ToggleSwitch = ({ checked, onChange }) => (
   <label style={{ position: 'relative', display: 'inline-block', width: 44, height: 24 }}>

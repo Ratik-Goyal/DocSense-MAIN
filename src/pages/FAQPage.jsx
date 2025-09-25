@@ -241,7 +241,7 @@ export default function FAQPage() {
               fontSize: '1rem',
               fontWeight: '500'
             }}>
-              📧 support@docchat.ai
+              📧 support@DocSense.ai
             </div>
             <div style={{
               display: 'flex',

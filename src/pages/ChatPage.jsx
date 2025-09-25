@@ -153,111 +153,13 @@ export default function ChatPage() {
       minHeight: '100vh',
       display: 'flex',
       flexDirection: 'column',
-      background: 'linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #667eea 100%)',
+      background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%)',
       fontFamily: '"Inter", "Segoe UI", sans-serif',
       position: 'relative',
       margin: 0,
       padding: 0
     }}>
-      {/* Professional Header */}
-      <div style={{
-        padding: '1rem 2rem',
-        background: 'rgba(255,255,255,0.95)',
-        backdropFilter: 'blur(20px)',
-        borderBottom: '1px solid rgba(0,0,0,0.1)',
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        position: 'relative',
-        zIndex: 1000,
-        boxShadow: '0 2px 20px rgba(0,0,0,0.1)',
-        minHeight: '70px',
-        flexShrink: 0
-      }}>
-        <Link
-          to="/"
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            color: '#1e3c72',
-            textDecoration: 'none',
-            fontSize: '0.95rem',
-            fontWeight: '600',
-            padding: '0.6rem 1.2rem',
-            borderRadius: '8px',
-            background: '#f8f9fa',
-            border: '1px solid #e9ecef',
-            transition: 'all 0.2s ease'
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.background = '#e9ecef';
-            e.currentTarget.style.transform = 'translateY(-1px)';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.background = '#f8f9fa';
-            e.currentTarget.style.transform = 'translateY(0)';
-          }}
-        >
-          <Home style={{marginRight: '0.5rem'}} size={18} />
-          Home
-        </Link>
-        
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          color: '#1e3c72',
-          padding: '0.8rem 1.5rem',
-          borderRadius: '12px',
-          background: 'linear-gradient(135deg, #667eea, #764ba2)',
-          color: 'white',
-          boxShadow: '0 4px 15px rgba(102,126,234,0.3)'
-        }}>
-          <div style={{
-            width: '36px',
-            height: '36px',
-            borderRadius: '8px',
-            background: 'rgba(255,255,255,0.2)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            marginRight: '0.8rem'
-          }}>
-            <Bot size={20} color="white" />
-          </div>
-          <div>
-            <div style={{fontSize: '1.1rem', fontWeight: '700', marginBottom: '0.1rem'}}>DocChat AI</div>
-            <div style={{fontSize: '0.75rem', opacity: 0.9}}>Professional Document Assistant</div>
-          </div>
-        </div>
 
-        <Link
-          to="/profile"
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            color: '#1e3c72',
-            textDecoration: 'none',
-            fontSize: '0.95rem',
-            fontWeight: '600',
-            padding: '0.6rem 1.2rem',
-            borderRadius: '8px',
-            background: '#f8f9fa',
-            border: '1px solid #e9ecef',
-            transition: 'all 0.2s ease'
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.background = '#e9ecef';
-            e.currentTarget.style.transform = 'translateY(-1px)';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.background = '#f8f9fa';
-            e.currentTarget.style.transform = 'translateY(0)';
-          }}
-        >
-          <User size={18} style={{marginRight: '0.5rem'}} />
-          Profile
-        </Link>
-      </div>
 
       {/* Main Content */}
       <div style={{
@@ -727,7 +629,7 @@ export default function ChatPage() {
                   color: '#212529',
                   fontSize: '2rem',
                   fontWeight: '700'
-                }}>Welcome to DocChat AI</h2>
+                }}>Welcome to DocSense AI</h2>
                 <p style={{
                   margin: '0 0 2rem',
                   fontSize: '1.1rem',

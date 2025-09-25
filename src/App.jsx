@@ -1,28 +1,39 @@
-import { Routes, Route } from "react-router-dom";
-import LaunchPage from "./pages/LaunchPage";
-import ProfilePage from "./pages/ProfilePage";
-import FAQPage from "./pages/FAQPage";
-import PrivacyPage from "./pages/PrivacyPage";
-import TermsPage from "./pages/TermsPage";
-import AboutPage from "./pages/AboutPage";
-import ChatPage from "./pages/ChatPage";
-import SettingsPage from "./pages/SettingsPage";
-import PlansPage from "./pages/PlansPage";
-import LandingUpgradePage from "./pages/LandingUpgradePage";
+import { Routes, Route, useLocation } from 'react-router-dom';
+import MainNavbar from './components/MainNavbar';
+import LaunchPage from './pages/LaunchPage';
+import Landing from './pages/Landing';
+import Plans from './pages/Plans';
+import Settings from './src/Settings';
+import AboutPage from './pages/AboutPage';
+import ChatPage from './pages/ChatPage';
+import FAQPage from './pages/FAQPage';
+import PrivacyPage from './pages/PrivacyPage';
+import ProfilePage from './pages/ProfilePage';
+import TermsPage from './pages/TermsPage';
 
-export default function App() {
+function App() {
+  const location = useLocation();
+  const hideNavbar = location.pathname === '/settings';
+
   return (
-    <Routes>
-      <Route path="/" element={<LaunchPage />} />
-      <Route path="/profile" element={<ProfilePage />} />
-      <Route path="/faq" element={<FAQPage />} />
-      <Route path="/privacy" element={<PrivacyPage />} />
-      <Route path="/terms" element={<TermsPage />} />
-      <Route path="/about" element={<AboutPage />} />
-      <Route path="/chat" element={<ChatPage />} />
-      <Route path="/settings" element={<SettingsPage />} />
-      <Route path="/plans" element={<PlansPage />} />
-      <Route path="/upgrade" element={<LandingUpgradePage />} />
-    </Routes>
+    <>
+      {!hideNavbar && <MainNavbar />}
+      <div style={{ paddingTop: hideNavbar ? '0' : '80px' }}>
+        <Routes>
+          <Route path="/" element={<LaunchPage />} />
+          <Route path="/launch" element={<LaunchPage />} />
+          <Route path="/landing" element={<Landing />} />
+          <Route path="/plans" element={<Plans />} />
+          <Route path="/settings" element={<Settings />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/chat" element={<ChatPage />} />
+          <Route path="/faq" element={<FAQPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/terms" element={<TermsPage />} />
+        </Routes>
+      </div>
+    </>
   );
 }
+export default App;

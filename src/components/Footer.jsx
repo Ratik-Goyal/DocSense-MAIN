@@ -35,7 +35,7 @@ export default function Footer() {
               WebkitTextFillColor: 'transparent',
               fontFamily: '"Poppins", sans-serif'
             }}>
-              DocChat
+              DocSense
             </span>
           </div>
           <p style={{
@@ -184,7 +184,7 @@ export default function Footer() {
               gap: '0.5rem'
             }}>
               <span>📧</span>
-              support@docchat.ai
+              support@DocSense.ai
             </div>
             <div style={{
               color: 'rgba(255,255,255,0.7)',
@@ -210,7 +210,7 @@ export default function Footer() {
           fontSize: '0.9rem',
           margin: 0
         }}>
-          © 2024 DocChat. All rights reserved. Powered by AI.
+          © 2024 DocSense. All rights reserved. Powered by AI.
         </p>
       </div>
     </footer>

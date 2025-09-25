@@ -156,7 +156,7 @@ export default function PrivacyPage() {
               <li><strong>Restriction:</strong> Limit how we process your information</li>
               <li><strong>Objection:</strong> Object to certain types of processing</li>
             </ul>
-            <p>To exercise these rights, contact us at support@docchat.ai with your request and account verification.</p>
+            <p>To exercise these rights, contact us at support@DocSense.ai with your request and account verification.</p>
           </section>
 
           <section style={{marginBottom: '3rem'}}>
@@ -179,7 +179,7 @@ export default function PrivacyPage() {
             <h2 style={{color: '#667eea', marginBottom: '1rem', fontSize: '1.5rem', fontWeight: '600'}}>8. Contact Information</h2>
             <p style={{marginBottom: '1rem'}}>For questions about this Privacy Policy or to exercise your rights, contact us:</p>
             <div style={{background: '#f8f9fa', padding: '1.5rem', borderRadius: '10px', border: '1px solid #e9ecef'}}>
-              <p style={{margin: '0 0 0.5rem'}}><strong>Email:</strong> support@docchat.ai</p>
+              <p style={{margin: '0 0 0.5rem'}}><strong>Email:</strong> support@DocSense.ai</p>
               <p style={{margin: '0 0 0.5rem'}}><strong>Phone:</strong> +91 98765 43210</p>
               <p style={{margin: '0'}}><strong>Response Time:</strong> Within 48 hours for privacy-related inquiries</p>
             </div>
